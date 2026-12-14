@@ -217,7 +217,7 @@ dfEcoObs.columns = dfEcoObs.columns.astype(int)
 dfVP = pd.read_csv("output\\streams_VP.csv", index_col="wb")
 
 # Share of waterbodies by number of non-missing values
-for n in range(0, len(dfEcoObs.columns) + 1):
+for n in range(len(dfEcoObs.columns) + 1):
     n, round(100 * sum(dfEcoObs.notna().sum(axis=1) == n) / len(dfEcoObs), 2)  # percent
 
 # Subset of rows where only 1-3 values are non-missing
@@ -335,23 +335,23 @@ for a, b in zip([VPstats, VPbasis], ["VP_stats", "VP_basis"]):
 # # Example data for testing Forward Stepwise Selection with LOO-CV (takes ~5 seconds)
 # dfEcoObs = pd.DataFrame(
 #     {
-#         1988: [0.5, 1.0, 1.5, 2.0, np.nan, 3.0],
-#         1989: [0.6, 1.1, 1.6, np.nan, 2.6, 3.1],
-#         1990: [0.7, 1.2, np.nan, 2.2, 2.7, 3.2],
-#         1991: [0.8, np.nan, 1.8, 2.3, 2.8, 3.3],
-#         1992: [np.nan, 1.4, 1.9, 2.4, 2.9, 3.4],
-#         1993: [1.0, 1.5, 1.8, 2.4, 3.1, 3.5],
+#         1989: [0.5, 1.0, 1.5, 2.0, np.nan, 3.0],
+#         1990: [0.6, 1.1, 1.6, np.nan, 2.6, 3.1],
+#         1991: [0.7, 1.2, np.nan, 2.2, 2.7, 3.2],
+#         1992: [0.8, np.nan, 1.8, 2.3, 2.8, 3.3],
+#         1993: [np.nan, 1.4, 1.9, 2.4, 2.9, 3.4],
+#         1994: [1.0, 1.5, 1.8, 2.4, 3.1, 3.5],
 #     }
 # )
 # dfEcoObs.index.name = "wb"
 # sparse = dfEcoObs[dfEcoObs.notna().sum(axis=1) == 5]
 # dfObs = dfEcoObs.copy()
 # dfTypology = dfObs.copy()
-# dfTypology["Small"] = [0, 0, 1, 1, 0, 0]  #  effect: 0.2 worse in 1993
+# dfTypology["Small"] = [0, 0, 1, 1, 0, 0]  #  effect: 0.2 worse in 1994
 # dfDistrict = dfTypology.copy()
-# dfDistrict["DK1"] = [0, 0, 0, 1, 1, 0]  #  effect: 0.1 better in 1993
+# dfDistrict["DK1"] = [0, 0, 0, 1, 1, 0]  #  effect: 0.1 better in 1994
 # cols = ["Small", "DK1"]
-# years = list(range(1989, 1993 + 1))
+# years = list(range(1989, 1994 + 1))
 
 # Forward stepwise selection of dummies - CV over subset of sparsely observed streams
 kwargs = {"data": dfObs, "dfDummies": dfDistrict, "years": years}  #  shared arguments
